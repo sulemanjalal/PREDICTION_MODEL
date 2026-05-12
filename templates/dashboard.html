@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Machine Health Monitor - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b6c7eb",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-background": "#191c1d",
+                    "outline": "#75777e",
+                    "inverse-on-surface": "#f0f1f2",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c5c6ce",
+                    "surface-container": "#edeeef",
+                    "on-secondary-container": "#616363",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#031632",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "on-primary-fixed-variant": "#374765",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#454747",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1a2b48",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#dfe0e0",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-surface-variant": "#44474d",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-container": "#8593ab",
+                    "on-primary-container": "#8293b5",
+                    "inverse-primary": "#b6c7eb",
+                    "primary-fixed": "#d7e2ff",
+                    "tertiary-container": "#1e2c3f",
+                    "tertiary": "#08172a",
+                    "surface-tint": "#4e5f7e",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "secondary": "#5d5f5f",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#081b38",
+                    "surface": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "max_container": "1440px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "sidebar_width": "260px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-md": ["Inter"],
+                    "body-base": ["Inter"],
+                    "mono-data": ["monospace"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "mono-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: #1a2b48 !important; /* style_active_navigation primary-container */
+            color: #8293b5 !important; /* on-primary-container */
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-sidebar_width bg-primary dark:bg-tertiary shadow-sm flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-md">
+<h1 class="font-display-md text-display-md text-on-primary dark:text-on-tertiary font-bold leading-tight">Predictive AI</h1>
+<p class="font-body-sm text-body-sm text-on-primary/60">Industrial Engine</p>
+</div>
+<!-- <nav class="flex-grow space-y-xs">
+<a class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg px-md py-sm transition-colors hover:bg-primary-fixed-dim/20" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-base text-body-base">Prediction</span>
+</a>
+<a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-base text-body-base">History</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-on-primary/10 pt-md">
+<a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-base text-body-base">Logout</span>
+</a>
+</div> -->
+<=================================NewCode=================================>
+<nav class="flex-grow space-y-xs">
+
+        <!-- Dashboard -->
+        <a class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg px-md py-sm transition-colors hover:bg-primary-fixed-dim/20"
+           href="/dashboard">
+        
+        <span class="material-symbols-outlined">
+        dashboard
+        </span>
+        
+        <span class="font-body-base text-body-base">
+        Dashboard
+        </span>
+        
+        </a>
+        
+        <!-- Prediction -->
+        <a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20"
+           href="/prediction">
+        
+        <span class="material-symbols-outlined">
+        analytics
+        </span>
+        
+        <span class="font-body-base text-body-base">
+        Prediction
+        </span>
+        
+        </a>
+        
+        <!-- History -->
+        <a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20"
+           href="/history">
+        
+        <span class="material-symbols-outlined">
+        history
+        </span>
+        
+        <span class="font-body-base text-body-base">
+        History
+        </span>
+        
+        </a>
+        
+        </nav>
+        
+        <!-- Logout -->
+        <div class="mt-auto border-t border-on-primary/10 pt-md">
+        
+        <a class="flex items-center gap-sm text-on-primary/70 dark:text-on-tertiary/70 px-md py-sm transition-colors hover:bg-primary-fixed-dim/20"
+           href="/">
+        
+        <span class="material-symbols-outlined">
+        logout
+        </span>
+        
+        <span class="font-body-base text-body-base">
+        Logout
+        </span>
+        
+        </a>
+        
+        </div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar_width min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-lg py-md border-b border-outline-variant bg-surface sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h2 class="font-display-md text-display-md font-bold text-primary">Machine Health Monitor</h2>
+</div>
+<div class="flex items-center gap-lg">
+<!-- Search Bar -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-xs pl-xl pr-sm text-body-sm focus:outline-none focus:border-primary transition-all" placeholder="Search sensors..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high">
+<img alt="User profile" data-alt="A professional headshot of a middle-aged mechanical engineer in a clean laboratory environment. The lighting is bright and technical, with a cool blue and white tone. The engineer is wearing a smart navy blue collared shirt, reflecting the industrial corporate aesthetic of the brand. The background is slightly blurred, showing technical equipment and digital displays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv-ZcuII8Nct5d8vJ8CE1HhSEP35YbCxM3I9ocxlptyK8y-t8gN72KmuBgZqh4KhmUZ2ri87f8LWsKl5MRS8WmTcUBHiRRWVVDxzG-4yAbcS_EN0wQRVeSsW1PP_Kd7GEXWYJ8TBYvhcDMlju7ckvNFreT4htxniHKVa7_x8wvyM4o8bq-H6782fyezxKnq-X-3RRhm7iNzCxOT4wi4LZujOkm1nhTsCPKnMXKtSwp3N3FRS8uw6PcuXM-vcaxETlFLjKu5GzJAlE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-lg space-y-lg max-w-max_container">
+<!-- Hero Section -->
+<section class="bg-primary-container rounded-xl p-xl flex flex-col md:flex-row items-center gap-xl relative overflow-hidden">
+<div class="relative z-10 space-y-sm max-w-2xl">
+<h3 class="font-display-lg text-display-lg text-white">Machine Health Monitor Overview</h3>
+<p class="font-body-base text-on-primary-container text-lg">System status is currently <span class="text-white font-bold underline">OPTIMAL</span>. No critical failures detected across 42 active zones. Maintenance scheduled for Zone 4 in 72 hours.</p>
+<div class="flex gap-md pt-md">
+<button class="bg-white text-primary px-lg py-sm rounded font-label-caps uppercase transition-transform active:scale-95">Run Diagnostics</button>
+<button class="border border-white/30 text-white px-lg py-sm rounded font-label-caps uppercase hover:bg-white/10 transition-colors">View Report</button>
+</div>
+</div>
+<!-- Abstract Graphic Placeholder -->
+<div class="absolute right-0 top-0 h-full w-1/3 opacity-20 pointer-events-none">
+<svg class="h-full w-full text-white fill-current" viewbox="0 0 100 100">
+<path d="M0 100 L50 20 L100 100 Z"></path>
+</svg>
+</div>
+</section>
+<!-- Analytics Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Card 1: System Uptime -->
+<div class="bg-white rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border-l-4 border-primary">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-caps text-on-surface-variant uppercase mb-xs">System Uptime</p>
+<h4 class="font-display-md text-display-md text-primary">99.8%</h4>
+</div>
+<span class="text-primary material-symbols-outlined text-4xl opacity-20" data-icon="speed">speed</span>
+</div>
+<div class="h-8 flex items-end gap-1">
+<div class="flex-grow h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[99.8%]"></div>
+</div>
+<span class="text-label-caps text-primary font-bold">+0.2%</span>
+</div>
+</div>
+<!-- Card 2: Active Sensors -->
+<div class="bg-white rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border-l-4 border-primary">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-caps text-on-surface-variant uppercase mb-xs">Active Sensors</p>
+<h4 class="font-display-md text-display-md text-primary">1,248</h4>
+</div>
+<span class="text-primary material-symbols-outlined text-4xl opacity-20" data-icon="sensors">sensors</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<p class="text-body-sm text-on-surface-variant">Live feed operational</p>
+</div>
+</div>
+<!-- Card 3: Maintenance Alerts -->
+<div class="bg-white rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border-l-4 border-error">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-caps text-error uppercase mb-xs font-bold">Maintenance Alerts</p>
+<h4 class="font-display-md text-display-md text-error">2 Pending</h4>
+</div>
+<span class="text-error material-symbols-outlined text-4xl opacity-20" data-icon="warning">warning</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Critical: Oil pressure Turbine 4</p>
+</div>
+</section>
+<!-- Monitoring UI: Bento Layout -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Overall Fleet Health (Large Card) -->
+<div class="md:col-span-8 bg-white rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] overflow-hidden flex flex-col">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h5 class="font-display-md text-primary">Overall Fleet Health</h5>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<div class="p-lg flex-grow flex flex-col justify-between">
+<div class="flex items-end gap-md h-64 pb-md">
+<!-- Simulated Bar Chart -->
+<div class="flex-grow flex flex-col items-center gap-sm">
+<div class="w-full bg-primary rounded-t-sm" style="height: 85%;"></div>
+<span class="text-label-caps uppercase text-[10px]">Zone A</span>
+</div>
+<div class="flex-grow flex flex-col items-center gap-sm">
+<div class="w-full bg-primary/80 rounded-t-sm" style="height: 92%;"></div>
+<span class="text-label-caps uppercase text-[10px]">Zone B</span>
+</div>
+<div class="flex-grow flex flex-col items-center gap-sm">
+<div class="w-full bg-error rounded-t-sm" style="height: 45%;"></div>
+<span class="text-label-caps uppercase text-[10px]">Zone C</span>
+</div>
+<div class="flex-grow flex flex-col items-center gap-sm">
+<div class="w-full bg-primary rounded-t-sm" style="height: 78%;"></div>
+<span class="text-label-caps uppercase text-[10px]">Zone D</span>
+</div>
+<div class="flex-grow flex flex-col items-center gap-sm">
+<div class="w-full bg-primary/60 rounded-t-sm" style="height: 88%;"></div>
+<span class="text-label-caps uppercase text-[10px]">Zone E</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant border-t border-outline-variant pt-md">
+                            Health scores are derived from real-time vibration, temperature, and acoustic emission data. Zone C requires immediate inspection.
+                        </p>
+</div>
+</div>
+<!-- Asset Utilization (Donut Chart) -->
+<div class="md:col-span-4 bg-white rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] overflow-hidden flex flex-col">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h5 class="font-display-md text-primary">Asset Utilization</h5>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="pie_chart">pie_chart</span>
+</div>
+<div class="p-lg flex-grow flex flex-col items-center justify-center space-y-lg">
+<!-- Custom CSS Circle Donut -->
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#edeeef" stroke-width="12"></circle>
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#1a2b48" stroke-dasharray="440" stroke-dashoffset="123" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-lg text-primary">72%</span>
+<span class="text-label-caps text-on-surface-variant uppercase">Capacity</span>
+</div>
+</div>
+<div class="w-full space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary"></span>Active Ops</span>
+<span class="font-mono-data">72.4%</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>Idle Time</span>
+<span class="font-mono-data">27.6%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Feed / Recent Events -->
+<div class="md:col-span-12 bg-white rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h5 class="font-display-md text-primary">Live Event Feed</h5>
+<span class="text-label-caps text-on-surface-variant font-bold">REAL-TIME DATA</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md font-label-caps text-on-surface-variant">Timestamp</th>
+<th class="px-lg py-md font-label-caps text-on-surface-variant">Event Source</th>
+<th class="px-lg py-md font-label-caps text-on-surface-variant">Anomaly Type</th>
+<th class="px-lg py-md font-label-caps text-on-surface-variant">Severity</th>
+<th class="px-lg py-md font-label-caps text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md font-mono-data">14:22:15 UTC</td>
+<td class="px-lg py-md font-body-base font-semibold">Turbine 4 - Rotor A</td>
+<td class="px-lg py-md font-body-base">Vibration Spike Detected</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">High</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-caps">Inspect</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md font-mono-data">14:18:02 UTC</td>
+<td class="px-lg py-md font-body-base font-semibold">Main Pump - Sector 7</td>
+<td class="px-lg py-md font-body-base">Temp. Fluctuation (2.4°C)</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Low</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-caps">Logs</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md font-mono-data">14:05:44 UTC</td>
+<td class="px-lg py-md font-body-base font-semibold">Exhaust Fan 12</td>
+<td class="px-lg py-md font-body-base">Voltage Drop</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded uppercase">Info</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-caps">Dismiss</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Only on dashboard) -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container transition-all active:scale-90 z-50">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</body></html>

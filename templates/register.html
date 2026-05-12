@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <title>Register - Machine Health Monitor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-white rounded-lg card-shadow p-8">
+
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-blue-900">
+                Create Account
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Register to continue
+            </p>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <form action="/register_user" method="POST" class="space-y-4">
+
+            <!-- NAME -->
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-blue-800"
+                    required>
+            </div>
+
+            <!-- EMAIL -->
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-blue-800"
+                    required>
+            </div>
+
+            <!-- PASSWORD -->
+            <div>
+                <label class="block mb-2 font-semibold">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter password"
+                    class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-blue-800"
+                    required>
+            </div>
+
+            <!-- BUTTON -->
+            <button
+                type="submit"
+                class="w-full bg-blue-900 text-white py-3 rounded font-semibold hover:bg-blue-800 transition">
+                Register
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="text-center mt-6">
+            <p class="text-gray-600">
+                Already have an account?
+
+                <a href="/" class="text-blue-900 font-bold">
+                    Login
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
